@@ -137,3 +137,6 @@ Fuente: `fuente/` (`mod-a-caja.js`, `mod-b-equipo-club.js`, `mod-c-sistema.js`, 
 ## V27.49 · Caja del día con movimiento y listas cómodas en el celular
 - En la demo, la **caja abierta arranca a la mañana** y las ventas de ejemplo de hoy quedan dentro del turno, con un ingreso y un egreso de ejemplo: «Gestión de caja» muestra ventas, ticket promedio y efectivo esperado en lugar de ceros. Se hace una sola vez por juego de datos de ejemplo y nunca toca ventas reales.
 - En el celular, las pestañas de categorías (Stock, Precios…) van en una fila deslizable en lugar de ocupar media pantalla.
+
+## V27.49 · Abre con datos de ejemplo
+- La primera visita abre con los **6 clientes de ejemplo completos** (monotributistas, responsable inscripto, sociedades y persona humana), con bandeja, vencimientos, deudas y honorarios cargados. «Empezar en limpio» sigue arriba para cargar la cartera real.
