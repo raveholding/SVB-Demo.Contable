@@ -7,6 +7,11 @@ Demo HTML5 de un sistema para estudios contables, organizado como una **cartera 
 - **Entrar:** como Administrador (acceso completo) o Secretaria (carga de comprobantes, retenciones, datos de ARCA, agenda y cobranzas; sin liquidaciones, declaraciones juradas ni configuración).
 - **Datos:** arranca vacío, listo para cargar la cartera real (a mano, importando Excel o CSV, o con la clave fiscal de cada cliente). Con **"Cargar datos de ejemplo"** se ven 6 clientes completos de distintos tipos: dos monotributistas, un responsable inscripto, dos sociedades (una con empleados y otra agropecuaria con inversiones) y una persona humana con inversiones. Desde Configuración → Datos se puede volver a empezar en limpio. Lo que se carga queda guardado en el navegador; hay copia de seguridad (descargar y restaurar).
 
+## V27.45 · estética Vincular Business (29/11/2026)
+- **«¿Qué querés hacer?»** arriba de Inicio: Nuevo cliente, Bandeja de entrada, Vencimientos, Cargar comprobantes, Recategorización, Deudas en ARCA, Honorarios y Asistente de IA (con la cartera vacía, también «Ver con datos de ejemplo»).
+- Al cargar los datos de ejemplo la sesión sigue abierta y vuelve a Inicio (antes caía en el sitio público).
+- Capa en `tools/vb_capa.js` (se inyecta con `python3 tools/vb_capa.py index.html`, después de `fuente/inyectar.py`).
+
 ## Cartera
 
 Inicio, bandeja de entrada (Domicilio Fiscal Electrónico, vencimientos, credenciales y alertas), agenda de vencimientos por terminación de CUIT con tareas del estudio, y listas separadas de **monotributistas, responsables inscriptos, sociedades y personas humanas**, con filtros (tope ≥ 75 %, categorías D–H, con deuda, DDJJ pendientes) y exportación a Excel. Además: IVA de la cartera, avance del mes, honorarios y cobranzas, reportes mensuales con la marca del estudio y API para empresas.
