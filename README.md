@@ -140,3 +140,6 @@ Fuente: `fuente/` (`mod-a-caja.js`, `mod-b-equipo-club.js`, `mod-c-sistema.js`, 
 
 ## V27.49 · Abre con datos de ejemplo
 - La primera visita abre con los **6 clientes de ejemplo completos** (monotributistas, responsable inscripto, sociedades y persona humana), con bandeja, vencimientos, deudas y honorarios cargados. «Empezar en limpio» sigue arriba para cargar la cartera real.
+
+## V27.49 · Productos sin foto con ícono
+- En Vender, los productos que no tienen foto muestran un **ícono del producto sobre un color suave** (🧉 yerba, 🍷 vino, ⌚ reloj, 🧢 gorra…) en lugar del carrito gris. Si no hay ícono para ese producto, va la inicial. Es sólo visual: no cambia los datos.
