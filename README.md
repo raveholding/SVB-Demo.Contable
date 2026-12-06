@@ -145,5 +145,5 @@ Fuente: `fuente/` (`mod-a-caja.js`, `mod-b-equipo-club.js`, `mod-c-sistema.js`, 
 - En Vender, los productos que no tienen foto muestran un **ícono del producto sobre un color suave** (🧉 yerba, 🍷 vino, ⌚ reloj, 🧢 gorra…) en lugar del carrito gris. Si no hay ícono para ese producto, va la inicial. Es sólo visual: no cambia los datos.
 
 ## V27.64 · estética final de Vincular Business (06/12/2026)
-- Negro #0B0B0D y naranja #FF841A como el resto de las demos (sólo colores y letra: no cambia ninguna función ni dato). Plan VB Pro.
+- Azul institucional sobrio (claro y oscuro), sin dorado (sólo colores y letra: no cambia ninguna función ni dato). Plan VB Pro.
 - Se aplica con `python3 <AlmacenRAVE>/tools/demos/vb_skin.py contable index.html` (idempotente).
