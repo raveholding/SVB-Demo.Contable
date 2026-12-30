@@ -27,7 +27,7 @@ ${N} .ng .grp{font-size:0!important;height:1px;min-height:0!important;padding:0!
 ${N} .mj-cerr .grp{height:42px;width:100%;margin:2px 0!important;background:none;pointer-events:auto;display:flex;align-items:center;justify-content:center}${N} .mj-cerr .grp::before{content:attr(data-i);font-size:17px}
 ${N}>*:not(.brand):not(.nav):not(.mj-pin){display:none!important}${N} .mj-pin{justify-content:center;padding:0;width:44px;margin:8px auto}${N} .mj-pin span{display:none}}
 @media(prefers-reduced-motion:reduce){.mj-app.mj-auto>#side{transition:none}}`;document.head.appendChild(st);
-const fijo=()=>{try{return localStorage.getItem('vb.menu.contable')==='fijo'}catch(e){return false}};
+const fijo=()=>{try{return localStorage.getItem('vb.menu.contable')!=='auto'}catch(e){return true}};
 const PI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 function todo(){try{
  const t=document.querySelector('header.top');if(t){const p=t.querySelector('[data-act=paleta]'),n=t.querySelector('[data-act=notif]'),h=t.querySelector('[data-act=theme]');

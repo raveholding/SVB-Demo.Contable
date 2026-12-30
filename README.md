@@ -151,3 +151,11 @@ Fuente: `fuente/` (`mod-a-caja.js`, `mod-b-equipo-club.js`, `mod-c-sistema.js`, 
 ## Mejoras de Vincular Business (24/12/2026)
 - Menú lateral que se pliega solo o queda fijo, barra superior con íconos parejos y letra blanca en los botones azules (salía negra). No cambia funciones ni datos.
 - Se aplica al final del armado con `python3 tools/vb_mejoras.py index.html` (repetible).
+
+## Funciones de Vincular Business 1.0 (30/12/2026)
+- **Calendario** en todas las pantallas (Alt + A): vencimientos impositivos, turnos, tareas, cobros de honorarios y recordatorios. **Calculadora** con IVA y contador de billetes (Alt + C).
+- **Informes de honorarios** por concepto, cliente, responsable, día y estado, comparados con el período anterior, con planilla. Sólo administrador.
+- **Asistente por voz**: se le pregunta hablando y contesta en voz alta. **Avisos y sonidos** de cada equipo y versión en Configuración.
+- **Web** a todo el ancho con el botón «Entrar al sistema» (el ingreso quedaba vacío al llegar desde la web). Ícono propio para instalarlo.
+- Corregido: letras negras sobre azul, Configuración desbordada en el celular y avisos de transferencias repetidos con los datos de ejemplo.
+- Capa: `tools/vb_extras.js`, generada con `<AlmacenRAVE>/tools/ong/armar-extras.py contable tools/vb_extras.js`; se aplica última con `python3 tools/vb_extras.py index.html`. Prueba: `t/e2e_extras_1230.py`.
