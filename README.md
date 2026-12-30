@@ -7,12 +7,12 @@ Demo HTML5 de un sistema para estudios contables, organizado como una **cartera 
 - **Entrar:** como Administrador (acceso completo) o Secretaria (carga de comprobantes, retenciones, datos de ARCA, agenda y cobranzas; sin liquidaciones, declaraciones juradas ni configuración).
 - **Datos:** arranca vacío, listo para cargar la cartera real (a mano, importando Excel o CSV, o con la clave fiscal de cada cliente). Con **"Cargar datos de ejemplo"** se ven 6 clientes completos de distintos tipos: dos monotributistas, un responsable inscripto, dos sociedades (una con empleados y otra agropecuaria con inversiones) y una persona humana con inversiones. Desde Configuración → Datos se puede volver a empezar en limpio. Lo que se carga queda guardado en el navegador; hay copia de seguridad (descargar y restaurar).
 
-## V27.46 · cobros, legales de la web y venta fraccionada (30/11/2026)
+## Cobros, legales de la web y venta fraccionada (30/11/2026)
 - **Aviso de transferencias:** cuando una venta o cobro entra por transferencia o QR, el sistema confirma **por voz** y con **notificación** que la plata ya impactó (botón «💸 Cobros» con el historial, voz y notificaciones activables y «Simular transferencia»). En la demo la acreditación es simulada; en el sistema del cliente se conecta con su cuenta de Mercado Pago u otra billetera.
 - **Pie de la web:** razón social, CUIT, condición frente al IVA, domicilio y contacto, con el **QR de Data Fiscal (F. 960/D de ARCA)** y el **botón de arrepentimiento** (Res. 424/2020): sin registrarse, entrega un código de identificación al instante y el pedido aparece en «💸 Cobros → Arrepentimientos». Los datos fiscales son de ejemplo.
 - Módulo común en `tools/vb_comercio.js` con la configuración `tools/vb_comercio_cfg.js`; se aplica con `python3 tools/vb_comercio.py index.html` (incluido en el armado).
 
-## V27.45 · estética Vincular Business (29/11/2026)
+## Estética Vincular Business (29/11/2026)
 - **«¿Qué querés hacer?»** arriba de Inicio: Nuevo cliente, Bandeja de entrada, Vencimientos, Cargar comprobantes, Recategorización, Deudas en ARCA, Honorarios y Asistente de IA (con la cartera vacía, también «Ver con datos de ejemplo»).
 - Al cargar los datos de ejemplo la sesión sigue abierta y vuelve a Inicio (antes caía en el sitio público).
 - Capa en `tools/vb_capa.js` (se inyecta con `python3 tools/vb_capa.py index.html`, después de `fuente/inyectar.py`).
@@ -115,36 +115,36 @@ Se llevó a esta demo lo nuevo del Sistema VB (visto en la demo de Di Parma), ad
 
 Fuente: `fuente/` (`mod-a-caja.js`, `mod-b-equipo-club.js`, `mod-c-sistema.js`, `mod.css`). Para regenerar `index.html`: `cd fuente && python3 inyectar.py` (es idempotente). Los datos de ejemplo de estos módulos aparecen sólo con «Cargar datos de ejemplo».
 
-## V27.47 · Escanear con el celular y sin control de edad
+## Escanear con el celular y sin control de edad
 - **📷 Escanear** (botón flotante en el panel, en celular y tablet): lee códigos de barras (EAN, Code 128, etc.) y QR con la cámara y escribe el código en el campo que estabas usando (Vender, stock, ticket, patente, DNI, socio, cliente…) y lo confirma con Enter. Si no hay campo elegido usa el buscador de la pantalla. Linterna si el equipo la tiene y carga manual de respaldo. En Chrome/Android usa el lector del navegador; en iPhone carga un lector alternativo.
 - **Sin verificación de edad ni horario de venta de alcohol** en la tienda online de las demos (queda solo en AlmacenRAVE). Se aplica en el armado (`vb_comercio.py`); para conservarla: `VB_EDAD=1`. La leyenda legal «Prohibida su venta a menores de 18 años» se mantiene donde hay bebidas alcohólicas (Ley 24.788).
 
-## V27.49 · Botones flotantes ordenados
+## Botones flotantes ordenados
 - Escanear 📷, Cobros 💸, «Cómo probar la demo» 💡 y el Asistente van en **una sola columna** abajo a la derecha, por encima de la barra inferior del celular y de la barra «Ver ticket y cobrar».
 - En el celular son botones redondos de 44 px; se esconden mientras se desplaza la pantalla y mientras hay un diálogo abierto, y la página deja espacio abajo para que nada quede tapado. En compu el escáner aparece sólo en equipos táctiles.
 
-## V27.49 · Vender más limpio
+## Vender más limpio
 - **Renglón compacto:** nombre, cantidad con − y +, precio e importe en una línea; la categoría del renglón se oculta.
 - **Fraccionar** aparece sólo en el renglón que estás editando, detrás del botón ✂️ (abierto si el renglón ya está fraccionado).
 - **Compu:** el ticket es una columna fija; si hay muchos renglones se desplazan ellos y el **Total y «Cobrar» quedan siempre a la vista**.
 - **Más acciones** (presupuesto, envío, ingreso y egreso de efectivo, pantalla del cliente, tickets en espera) plegadas debajo de «Cobrar».
 - **Celular:** teclas F1–F12 y rubros en una fila deslizable, sin el texto de ayuda ni los avisos de impresora y lector, y barra «Ver ticket y cobrar» con el total.
 
-## V27.49 · Mismo orden en todas las demos
+## Mismo orden en todas las demos
 - Al entrar al panel se abre **Resumen con «¿Qué querés hacer?»** (también en Centro de Salud y Gimnasio, que abrían en su tablero; el tablero sigue primero en su sección).
 - El menú usa los mismos nombres: la web pública se llama **Tienda online**, **Carta online** (gastronomía), **Turnero online** (spa y salud) o **Web del gimnasio**; «Launch pad» pasa a **Primeros pasos**; la sección de clientes es **Clientes y fidelidad**; en Salud, **Gestión de caja** va primero en «Ventas y caja».
 
-## V27.49 · Caja del día con movimiento y listas cómodas en el celular
+## Caja del día con movimiento y listas cómodas en el celular
 - En la demo, la **caja abierta arranca a la mañana** y las ventas de ejemplo de hoy quedan dentro del turno, con un ingreso y un egreso de ejemplo: «Gestión de caja» muestra ventas, ticket promedio y efectivo esperado en lugar de ceros. Se hace una sola vez por juego de datos de ejemplo y nunca toca ventas reales.
 - En el celular, las pestañas de categorías (Stock, Precios…) van en una fila deslizable en lugar de ocupar media pantalla.
 
-## V27.49 · Abre con datos de ejemplo
+## Abre con datos de ejemplo
 - La primera visita abre con los **6 clientes de ejemplo completos** (monotributistas, responsable inscripto, sociedades y persona humana), con bandeja, vencimientos, deudas y honorarios cargados. «Empezar en limpio» sigue arriba para cargar la cartera real.
 
-## V27.49 · Productos sin foto con ícono
+## Productos sin foto con ícono
 - En Vender, los productos que no tienen foto muestran un **ícono del producto sobre un color suave** (🧉 yerba, 🍷 vino, ⌚ reloj, 🧢 gorra…) en lugar del carrito gris. Si no hay ícono para ese producto, va la inicial. Es sólo visual: no cambia los datos.
 
-## V27.64 · estética final de Vincular Business (06/12/2026)
+## Estética final de Vincular Business (06/12/2026)
 - Azul institucional sobrio (claro y oscuro), sin dorado (sólo colores y letra: no cambia ninguna función ni dato). Plan VB Pro.
 - Se aplica con `python3 <AlmacenRAVE>/tools/demos/vb_skin.py contable index.html` (idempotente).
 
