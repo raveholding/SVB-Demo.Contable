@@ -26,7 +26,7 @@ function palScore(q,t){const nq=cfgNorm(q).trim(),nt=cfgNorm(t);if(!nq)return 1;
 const PLT={q:'',i:0,items:[]};
 function palList(q){
  const all=[];const add=(t,s,ic,fn)=>all.push({t,s,ic,fn});
- add('Cobrar honorarios','Acción · F1','💵',()=>ACT.cajacobrar());add('Abrir o ver la caja','Acción','🧰',()=>{S.tab.caja='turno';go('caja')});add('Fichar ingreso o egreso','Acción','🕘',()=>{S.tab.equipo='fichaje';go('equipo')});add('Cambiar tema claro u oscuro','Acción','◐',()=>ACT.theme());add('Ver el sitio público','Acción','🌐',()=>ACT.openpub());
+ add('Cobrar honorarios','Acción · F1','💵',()=>ACT.cajacobrar());add('Abrir o ver la caja','Acción','🧰',()=>{S.tab.caja='turno';go('caja')});add('Fichar ingreso o egreso','Acción','🕘',()=>{S.tab.equipo='fichaje';go('equipo')});add('Cambiar tema claro u oscuro','Acción','🌓',()=>ACT.theme());add('Ver el sitio público','Acción','🌐',()=>ACT.openpub());
  if(can('hon'))add('Nueva factura de honorarios','Acción','🧾',()=>{go('hon');setTimeout(()=>ACT.newfact&&ACT.newfact({}),50)});
  NAVC.forEach(n=>{if(n.length>1&&can(n[0]))add(n[1],'Pantalla',String(n[2]).startsWith('dot:')?'•':n[2],()=>go(n[0]))});
  if(can('cartera'))CL.forEach(c=>add(c.n,'Cliente · '+c.cuit,'👤',()=>goC(c.id,'resumen')));
